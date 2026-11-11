@@ -1,0 +1,99 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a BLLED Plus controller",
+        "description": "Enter the controller's address (blled.local, or its number like 192.168.1.42). Only fill in the username and password if you set a login on the controller.",
+        "data": {
+          "host": "Address",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "confirm": {
+        "title": "Add {name}?",
+        "description": "Found a BLLED Plus controller at {host}. Only fill in the username and password if you set a login on the controller.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to the controller",
+        "description": "The controller asked for its username and password.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Couldn't reach the controller. Check the address and that it's on the same network.",
+      "invalid_auth": "The controller didn't accept that username and password."
+    },
+    "abort": {
+      "already_configured": "This controller is already added.",
+      "cannot_connect": "Couldn't reach the controller.",
+      "old_firmware": "This controller needs BLLED Plus 2.8.50 or newer. Update it from its update page, then try again.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "entity": {
+    "light": {
+      "strip": {
+        "name": "Strip"
+      }
+    },
+    "button": {
+      "dismiss_error": {
+        "name": "Dismiss error"
+      },
+      "wake": {
+        "name": "Wake lights"
+      },
+      "reconnect": {
+        "name": "Reconnect to printer"
+      }
+    },
+    "sensor": {
+      "showing": {
+        "name": "Showing"
+      },
+      "printer_state": {
+        "name": "Printer state"
+      },
+      "progress": {
+        "name": "Print progress"
+      },
+      "chamber_temp": {
+        "name": "Chamber temperature"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "last_restart": {
+        "name": "Last restart"
+      },
+      "free_memory": {
+        "name": "Free memory"
+      },
+      "printer_error": {
+        "name": "Printer error"
+      }
+    },
+    "binary_sensor": {
+      "printer_connected": {
+        "name": "Printer connection"
+      },
+      "problem": {
+        "name": "Printer problem"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  }
+}

@@ -24,11 +24,17 @@ If you also use the [Bambu Lab integration](https://github.com/greghesp/ha-bambu
 
 ## Install
 
-1. In Home Assistant, open **HACS** → the three dots → **Custom repositories**.
+**Home Assistant 2026.11 or newer** (HACS is built in as the Marketplace):
+1. Open **Settings → Marketplace** and choose to add a repository by link (you'll be asked to connect GitHub the first time).
+2. Add `https://github.com/SCHSwork/ha-blled-plus` as an **Integration**.
+3. Install **BLLED Plus** and restart Home Assistant.
+
+**Older Home Assistant with HACS:**
+1. Open **HACS** → the three dots → **Custom repositories**.
 2. Add `https://github.com/SCHSwork/ha-blled-plus` with the type **Integration**.
 3. Find **BLLED Plus** in HACS, download it, and restart Home Assistant.
-4. Full-edition controllers are found automatically: go to **Settings → Devices & services** and tap **Add** on BLLED Plus. Otherwise tap **Add integration**, search for **BLLED Plus**, and enter the controller's address (`blled.local`, or its number like `192.168.1.42`).
-5. If you set a login on the controller, enter the same username and password.
+
+**Then:** full-edition controllers are found automatically: go to **Settings → Devices & services** and tap **Add** on BLLED Plus. Otherwise tap **Add integration**, search for **BLLED Plus**, and enter the controller's address (`blled.local`, or its number like `192.168.1.42`). If you set a login on the controller, enter the same username and password.
 
 ## Away from home
 

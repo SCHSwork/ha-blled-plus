@@ -35,6 +35,15 @@ class BlledApi:
     def base(self) -> str:
         return f"http://{self.host}"
 
+    @property
+    def session(self) -> aiohttp.ClientSession:
+        return self._session
+
+    @property
+    def auth(self) -> aiohttp.BasicAuth | None:
+        """The controller's login, if it has one."""
+        return self._auth
+
     async def _request(self, method: str, path: str, data: dict[str, Any] | None = None) -> aiohttp.ClientResponse:
         # Changes need the X-BLLED header: the controller refuses them otherwise, so a web page on
         # another site can't change it from someone's browser.

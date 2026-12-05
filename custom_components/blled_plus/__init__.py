@@ -9,6 +9,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import BlledApi
 from .coordinator import BlledCoordinator
+from .panel import async_entry_unloaded, async_setup_panel, async_show_panel
 
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.LIGHT, Platform.SENSOR, Platform.UPDATE]
 
@@ -27,9 +28,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: BlledConfigEntry) -> boo
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await coordinator.async_start()
+    # The controller's own pages, in a sidebar tab for administrators
+    await async_setup_panel(hass)
+    await async_show_panel(hass)
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: BlledConfigEntry) -> bool:
     await entry.runtime_data.async_stop()
+    async_entry_unloaded(hass, entry.entry_id)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

@@ -13,12 +13,13 @@ It talks to the controller directly on your home network, over the same connecti
 | **Sensors** | What the strip is showing, printer state, print progress, the printer error with what it means, Wi-Fi signal, last restart reason. Chamber temperature and free memory are there but off by default |
 | **Binary sensors** | Door open, printer problem, printer connection |
 | **Update** | New BLLED Plus firmware shows in Settings → Updates and installs from there. The controller downloads it from GitHub and checks its signature itself |
+| **Sidebar tab** | The controller's own pages (status, all settings, updates, backups, the log) in a **BLLED Plus** tab in the sidebar, for administrators |
 
 If you also use the [Bambu Lab integration](https://github.com/greghesp/ha-bambulab), the controller shows up linked to its printer.
 
 ## Requirements
 
-- BLLED Plus **2.8.50 or newer** on the controller (update it from the controller's update page)
+- BLLED Plus **2.8.50 or newer** on the controller (update it from the controller's update page). The sidebar tab needs **2.8.53 or newer**
 - Home Assistant 2025.2 or newer
 - **Dismiss error** needs the full edition. Lite controllers get everything else.
 
@@ -44,7 +45,16 @@ Everything works through the Home Assistant app wherever Home Assistant itself i
 
 - **Off** sets the strip's brightness to 0 on the controller. **On** goes back to the brightness it had.
 - **Wake lights** brings the strip back if the idle timer turned it off.
-- The full settings (colors per print stage, door behavior, quiet hours, notifications) stay on the controller's own pages. The device page links to them.
+- The full settings (colors per print stage, door behavior, quiet hours, notifications) are on the controller's own pages: open the **BLLED Plus** tab in the sidebar. With more than one controller, pick one at the top.
+
+## The sidebar tab and security
+
+The tab shows the controller's pages through Home Assistant, so they work away from home too, and the controller still never faces the internet.
+
+- Only administrators see the tab or can open it.
+- Opening the tab gets a private link from Home Assistant. It stops working after 2 hours unused, after a day at most, or as soon as that user is no longer an administrator. Restarting Home Assistant ends all of them.
+- The controller's pages run sandboxed: they can't see your Home Assistant login or anything else in Home Assistant.
+- If the controller has a login, Home Assistant adds it itself. Your browser never gets it.
 
 ## License
 

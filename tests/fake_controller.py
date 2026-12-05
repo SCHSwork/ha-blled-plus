@@ -27,7 +27,7 @@ class FakeController:
         self.refused = 0
         self.sockets: list[web.WebSocketResponse] = []
         self.dismissed = None
-        self.app = web.Application()
+        self.app = web.Application(client_max_size=8 * 1024 * 1024)  # firmware uploads
         r = self.app.router
         r.add_get("/api/status", self._status)
         r.add_get("/ws", self._ws)
@@ -40,6 +40,14 @@ class FakeController:
         if edition == "full":
             r.add_get("/hms.json", self._hms)
         r.add_get("/github/hms_en.json", self._hms_public)  # stands in for the copy on GitHub
+        # The controller's own pages (what the sidebar tab shows)
+        self.uploads: list[bytes] = []
+        r.add_get("/", self._page)
+        r.add_get("/style.css", self._css)
+        r.add_get("/update", self._update_page)
+        r.add_post("/update", self._upload)
+        r.add_get("/configfile.json", self._backup)
+        r.add_get("/old", self._old)
         self.runner: web.AppRunner | None = None
         self.port = 0
 
@@ -79,6 +87,7 @@ class FakeController:
                 await ws.send_str(json.dumps(self.status))
 
     async def _status(self, request):
+        self.last_headers = dict(request.headers)
         return self._check(request, False) or web.json_response(self.status)
 
     async def _ws(self, request):
@@ -156,3 +165,33 @@ class FakeController:
         table = {"h": {"0300020000010001": "The nozzle temperature is abnormal; the heater may have a short circuit."},
                  "e": {"0300800C": "Skipped steps were detected."}, "w": {}}
         return self._check(request, False) or web.json_response(table)
+
+    async def _page(self, request):
+        if (r := self._check(request, False)):
+            return r
+        return web.Response(text="<html><a href=\"status\">Status</a></html>", content_type="text/html",
+                            headers={"Set-Cookie": "x=1"})
+
+    async def _css(self, request):
+        return self._check(request, False) or web.Response(text="body{}", content_type="text/css")
+
+    async def _update_page(self, request):
+        # Opened by name: the real one sends people to its IP address
+        if request.query.get("x") != "1":
+            raise web.HTTPFound(f"http://127.0.0.1:{self.port}/update?x=1")
+        return web.Response(text="update page")
+
+    async def _upload(self, request):
+        if (r := self._check(request, True)):
+            return r
+        body = await request.read()
+        self.uploads.append(body)
+        return web.Response(text=f"got {len(body)}")
+
+    async def _backup(self, request):
+        return self._check(request, False) or web.Response(
+            body=b'{"a":1}', content_type="application/json",
+            headers={"Content-Disposition": 'attachment; filename="blled.json"'})
+
+    async def _old(self, request):
+        raise web.HTTPFound("/status#logCard")

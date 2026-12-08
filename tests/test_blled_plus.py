@@ -155,6 +155,23 @@ async def test_lite_has_no_dismiss_but_describes_errors(hass: HomeAssistant, lit
     assert await until(lambda: hass.states.get(err).state == "HMS_0300_0200_0001_0001")
     assert await until(lambda: (hass.states.get(err).attributes.get("description") or "").startswith("From GitHub"))
     assert hass.states.get("button.blled_plus_blled_dismiss_error").state == "unavailable"
+    assert hass.states.get("switch.blled_plus_blled_error_alert") is None
+    await unload_all(hass)
+
+
+async def test_error_switch(hass: HomeAssistant, controller):
+    await add(hass, controller.hostport)
+    sw = "switch.blled_plus_blled_error_alert"
+    assert hass.states.get(sw).state == "off"  # no error, but still there for Apple Home
+    await hass.services.async_call("switch", "turn_on", {"entity_id": sw}, blocking=True)
+    assert hass.states.get(sw).state == "off"  # can't make an error
+    assert controller.dismissed is None
+    controller.status.update(hms="Serious", hmsCode="0300_0200_0001_0001")
+    await controller.push()
+    assert await until(lambda: hass.states.get(sw).state == "on")
+    await hass.services.async_call("switch", "turn_off", {"entity_id": sw}, blocking=True)
+    assert controller.dismissed == "0300_0200_0001_0001"
+    assert await until(lambda: hass.states.get(sw).state == "off")
     await unload_all(hass)
 
 

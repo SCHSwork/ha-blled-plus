@@ -94,6 +94,11 @@
       "firmware": {
         "name": "Firmware"
       }
+    },
+    "switch": {
+      "error_alert": {
+        "name": "Error alert"
+      }
     }
   }
 }

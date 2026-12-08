@@ -11,7 +11,7 @@ from .api import BlledApi
 from .coordinator import BlledCoordinator
 from .panel import async_entry_unloaded, async_setup_panel, async_show_panel
 
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.LIGHT, Platform.SENSOR, Platform.UPDATE]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.LIGHT, Platform.SENSOR, Platform.SWITCH, Platform.UPDATE]
 
 type BlledConfigEntry = ConfigEntry[BlledCoordinator]
 

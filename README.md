@@ -1,6 +1,6 @@
 # BLLED Plus for Home Assistant
 
-Control your [BLLED Plus](https://github.com/SCHSwork/BLLED-Plus) LED controller from Home Assistant: the strip as a light, a button to dismiss printer errors, sensors, and firmware updates in Home Assistant's own Updates list.
+Control your [BLLED Plus](https://github.com/SCHSwork/BLLED-Plus) LED controller from Home Assistant: the strip as a light, a switch and a button to dismiss printer errors, sensors, and firmware updates in Home Assistant's own Updates list.
 
 It talks to the controller directly on your home network, over the same connection the controller's status page uses, so changes show up instantly. You don't need Mosquitto or any other add-on, and nothing extra runs on the controller.
 
@@ -9,6 +9,7 @@ It talks to the controller directly on your home network, over the same connecti
 | | |
 |---|---|
 | **Light** | The strip: on/off, brightness, and the modes as effects (Follow printer, Work light, Rainbow) |
+| **Switch** | Error alert: on while the lights show a printer error, turn it off to dismiss it. Because it's a switch, it shows up in Apple Home (HomeKit Bridge) on its own, like the light |
 | **Buttons** | Dismiss error (the lights stop showing the current printer error), Wake lights, Reconnect to printer, Restart |
 | **Sensors** | What the strip is showing, printer state, print progress, the printer error with what it means, Wi-Fi signal, last restart reason. Chamber temperature and free memory are there but off by default |
 | **Binary sensors** | Door open, printer problem, printer connection |
@@ -21,7 +22,7 @@ If you also use the [Bambu Lab integration](https://github.com/greghesp/ha-bambu
 
 - BLLED Plus **2.8.50 or newer** on the controller (update it from the controller's update page). The sidebar tab needs **2.8.53 or newer**
 - Home Assistant 2025.2 or newer
-- **Dismiss error** needs the full edition. Lite controllers get everything else.
+- **Error alert** and **Dismiss error** need the full edition. Lite controllers get everything else.
 
 ## Install
 
